@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>London – StayModern Hotels</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #030508;
+      --bg: #0a0d14;
+      --bg-card: rgba(15, 18, 28, 0.7);
+      --bg-card-hover: rgba(20, 24, 36, 0.8);
+      
+      --accent: #00d4ff;
+      --accent-glow: rgba(0, 212, 255, 0.15);
+      --accent-strong: #00b8e6;
+      
+      --gold: #ffd700;
+      --gold-soft: rgba(255, 215, 0, 0.12);
+      
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.12);
+      
+      --text-main: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      
+      --border: rgba(255, 255, 255, 0.06);
+      --border-accent: rgba(0, 212, 255, 0.3);
+      
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --radius-full: 9999px;
+      
+      --shadow-glow: 0 0 60px rgba(0, 212, 255, 0.08);
+      --shadow-card: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-fast: 0.15s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background effects */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.4;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .ambient-orb--1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
+      top: -200px;
+      right: -100px;
+      animation-delay: 0s;
+    }
+
+    .ambient-orb--2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+      bottom: 10%;
+      left: -100px;
+      animation-delay: -7s;
+    }
+
+    .ambient-orb--3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+      top: 50%;
+      right: 20%;
+      animation-delay: -14s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    /* Main container */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    @media (min-width: 768px) {
+      .page-wrapper { padding: 48px 32px 100px; }
+    }
+
+    /* =====================
+       HERO SECTION
+       ===================== */
+    .hero {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      margin-bottom: 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    @media (min-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .hero-content {
+      padding: 40px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .hero-content { padding: 56px 48px; }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--text-main) 0%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      max-width: 480px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      transition: var(--transition-fast);
+    }
+
+    .hero-badge--accent {
+      background: var(--accent-glow);
+      border-color: var(--border-accent);
+      color: var(--accent);
+    }
+
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 300px;
+    }
+
+    @media (min-width: 900px) {
+      .hero-media { min-height: 480px; }
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(3, 5, 8, 0.6) 0%, transparent 60%);
+    }
+
+    @media (min-width: 900px) {
+      .hero-image-overlay {
+        background: linear-gradient(90deg, var(--bg-card) 0%, transparent 40%);
+      }
+    }
+
+    .hero-image-label {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-image-label strong {
+      color: var(--text-main);
+    }
+
+    /* =====================
+       MAIN GRID LAYOUT
+       ===================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 1.6fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* =====================
+       CARDS
+       ===================== */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 24px;
+      transition: var(--transition);
+    }
+
+    @media (min-width: 768px) {
+      .card { padding: 28px 32px; }
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    .card-tag {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+    }
+
+    .card-body {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .card-body p + p {
+      margin-top: 12px;
+    }
+
+    .card-note {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================
+       FILTER BAR
+       ===================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .filter-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .filter-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      background: var(--accent-glow);
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+    }
+
+    .filter-pill button {
+      appearance: none;
+      border: none;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      opacity: 0.7;
+      transition: var(--transition-fast);
+    }
+
+    .filter-pill button:hover {
+      opacity: 1;
+    }
+
+    .results-count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .btn-reset {
+      appearance: none;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text-secondary);
+      transition: var(--transition-fast);
+    }
+
+    .btn-reset:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+
+    /* =====================
+       HOTEL TABLE
+       ===================== */
+    .hotel-table-wrap {
+      overflow-x: auto;
+      margin: 0 -8px;
+      padding: 0 8px;
+    }
+
+    .hotel-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+      font-size: 0.9rem;
+    }
+
+    .hotel-table th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hotel-table td {
+      padding: 16px;
+      vertical-align: middle;
+      background: rgba(0, 0, 0, 0.2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition-fast);
+    }
+
+    .hotel-table td:first-child {
+      border-left: 1px solid var(--border);
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+    }
+
+    .hotel-table td:last-child {
+      border-right: 1px solid var(--border);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
+    .hotel-table tr:hover td {
+      background: rgba(0, 212, 255, 0.03);
+      border-color: var(--border-accent);
+    }
+
+    .hotel-name {
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .hotel-link {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: none;
+      transition: var(--transition-fast);
+    }
+
+    .hotel-link:hover {
+      text-decoration: underline;
+    }
+
+    .tier-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      color: #a78bfa;
+    }
+
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--success-soft), transparent);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--success);
+    }
+
+    /* Badge chips */
+    .badge-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge-chip {
+      appearance: none;
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text-muted);
+      transition: var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .badge-chip:hover {
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .badge-chip.is-active {
+      background: var(--accent-glow);
+      border-color: var(--border-accent);
+      color: var(--accent);
+    }
+
+    .badge-chip.badge-sweet.is-active {
+      background: var(--gold-soft);
+      border-color: rgba(255, 215, 0, 0.5);
+      color: var(--gold);
+    }
+
+    /* =====================
+       SWEETSPOT CARDS
+       ===================== */
+    .sweetspot-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .sweetspot-card {
+      position: relative;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.03) 0%, transparent 60%);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      transition: var(--transition);
+      overflow: hidden;
+    }
+
+    .sweetspot-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--gold), transparent);
+    }
+
+    .sweetspot-card:hover {
+      border-color: rgba(255, 215, 0, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px -20px rgba(255, 215, 0, 0.1);
+    }
+
+    .sweetspot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .sweetspot-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .sweetspot-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .sweetspot-badge {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: var(--gold-soft);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      color: var(--gold);
+    }
+
+    .sweetspot-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sweetspot-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(0, 0, 0, 0.3);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .sweetspot-stat strong {
+      color: var(--text-main);
+    }
+
+    .sweetspot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* =====================
+       BUTTONS
+       ===================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border-accent);
+      background: var(--accent-glow);
+      color: var(--accent);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: rgba(0, 212, 255, 0.2);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      border-color: var(--border);
+      background: var(--glass);
+      color: var(--text-secondary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      box-shadow: none;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.8rem;
+    }
+
+    /* =====================
+       MINI CARDS
+       ===================== */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .mini-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      transition: var(--transition-fast);
+    }
+
+    .mini-card:hover {
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .mini-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .mini-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .mini-card .kicker {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* =====================
+       MAP
+       ===================== */
+    .map-container {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 280px;
+    }
+
+    @media (min-width: 768px) {
+      .map-frame { height: 340px; }
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(0.3) contrast(1.1);
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* =====================
+       PRICE BOX
+       ===================== */
+    .price-box {
+      margin-top: 20px;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.03) 0%, transparent 60%);
+      border: 1px solid rgba(0, 212, 255, 0.15);
+    }
+
+    .price-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-box-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .price-box-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .price-recommended {
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--success-soft);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--success);
+    }
+
+    .price-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      transition: var(--transition-fast);
+    }
+
+    .price-row:hover {
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .price-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .price-row-name {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .price-row-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .price-row-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .price-amount {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* =====================
+       VERIFIED BADGES
+       ===================== */
+    .verified-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      background: var(--success-soft);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--success);
+    }
+
+    .verified-pill .icon {
+      font-size: 1rem;
+    }
+
+    /* =====================
+       UTILITY
+       ===================== */
+    .section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .highlight {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    a.inline-link {
+      color: var(--accent);
+      text-decoration: none;
+      transition: var(--transition-fast);
+    }
+
+    a.inline-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Ambient background -->
+  <div class="ambient-bg">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <span class="hero-eyebrow">StayModern Collection</span>
+          <h1 class="hero-title">London</h1>
+          <p class="hero-subtitle">
+            Human-verified modern hotels built for real life. We reject 95%+ of hotels so you don't waste time on bad choices.
+          </p>
+
+          <div class="hero-badges">
+            <span class="hero-badge hero-badge--accent">
+              <span class="dot"></span>
+              We reject 95%+
+            </span>
+            <span class="hero-badge">King bed gate</span>
+            <span class="hero-badge">HVAC verified</span>
+            <span class="hero-badge">Elevator logic</span>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-value">4</span>
+              <span class="hero-stat-label">Verified Hotels</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">Dec '25</span>
+              <span class="hero-stat-label">Last Audit</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">3</span>
+              <span class="hero-stat-label">Sweetspot Picks</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            class="hero-image"
+            src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1200&q=80"
+            alt="London cityscape at dusk"
+            loading="eager"
+          />
+          <div class="hero-image-overlay"></div>
+          <div class="hero-image-label">
+            <span>📍</span>
+            <strong>London, UK</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN GRID -->
+    <div class="main-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="main-column">
+
+        <!-- MARKET OVERVIEW -->
+        <section class="card" id="market-overview">
+          <div class="card-header">
+            <h2 class="card-title">London, Simply</h2>
+            <span class="card-tag">Market Overview</span>
+          </div>
+          <div class="card-body">
+            <p>
+              London isn't about staying "central." It's about staying <span class="highlight">well-connected</span>.
+              The wrong location adds friction to every day — especially with luggage, airport runs, and rail days.
+            </p>
+            <p>
+              London also has a brutal comfort curve: lots of hotels, but many fail basic gates (bed certainty, A/C reality,
+              noise risk, elevator friction, or room condition). StayModern filters hard so you don't have to.
+            </p>
+            <p class="card-note">
+              Start with the main list below. Badges are filter chips — click any badge to narrow the list instantly.
+            </p>
+          </div>
+        </section>
+
+        <!-- LONDON HOTELS -->
+        <section class="card" id="london-hotels">
+          <div class="card-header">
+            <h2 class="card-title">London Hotels</h2>
+            <span class="card-tag">Active Only</span>
+          </div>
+          <div class="card-body">
+            <p style="margin-bottom: 20px;">
+              This list shows <span class="highlight">active StayModern hotels only</span>. Click any badge to filter.
+            </p>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar" id="filtersBar">
+              <div class="filter-bar-left">
+                <span class="filter-label">Filters:</span>
+                <div class="filter-pills" id="activeFilterPills"></div>
+                <span class="results-count" id="resultsNote"></span>
+              </div>
+              <button class="btn-reset" id="resetFiltersBtn" type="button">Reset</button>
+            </div>
+
+            <!-- City Hotels Table -->
+            <div class="hotel-table-wrap">
+              <table class="hotel-table">
+                <thead>
+                  <tr>
+                    <th>Hotel</th>
+                    <th>Tier</th>
+                    <th>Score</th>
+                    <th>Brand</th>
+                    <th>Badges</th>
+                  </tr>
+                </thead>
+                <tbody id="cityHotelRows"></tbody>
+              </table>
+            </div>
+
+            <p class="card-note">Airport hotels shown separately below.</p>
+
+            <!-- Airport Hotels Table -->
+            <div class="hotel-table-wrap" style="margin-top: 24px;">
+              <table class="hotel-table">
+                <thead>
+                  <tr>
+                    <th>Airport Hotel</th>
+                    <th>Airport</th>
+                    <th>Score</th>
+                    <th>Brand</th>
+                    <th>Badges</th>
+                  </tr>
+                </thead>
+                <tbody id="airportHotelRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SWEETSPOT PICKS -->
+        <section class="card" id="sweetspot">
+          <div class="card-header">
+            <h2 class="card-title">Sweetspot Picks</h2>
+            <span class="card-tag">Best Value</span>
+          </div>
+          <div class="card-body">
+            <p>
+              SWEETSPOT is a <span class="highlight">secondary badge layer</span> highlighting hotels where the
+              value curve looks unusually strong — high StayModern score meets lower price.
+            </p>
+
+            <div class="sweetspot-grid" id="sweetspotCards"></div>
+
+            <p class="card-note" id="sweetspotFootnote"></p>
+
+            <div class="section-actions">
+              <a class="btn" href="#london-hotels" id="jumpSweetspotFilter">Filter to Sweetspot →</a>
+              <a class="btn btn-secondary" href="#london-hotels" id="jumpResetFilter">Reset Filters</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- AIRPORT EXPRESS -->
+        <section class="card" id="airport-express">
+          <div class="card-header">
+            <h2 class="card-title">Airport Express</h2>
+            <span class="card-tag">Movement-First</span>
+          </div>
+          <div class="card-body">
+            <p>
+              Airport runs are where trips get wrecked. Airport Express is our movement-first layer: we pick hotels that
+              keep transfers and variance low when luggage and timing are real.
+            </p>
+
+            <div class="mini-grid">
+              <div class="mini-card">
+                <h3>✈️ Heathrow (LHR)</h3>
+                <p>
+                  Best bases:<br/>
+                  • <a class="inline-link" href="#">Pullman London St Pancras</a><br/>
+                  • <a class="inline-link" href="#">Hotel Riu Plaza London Victoria</a><br/>
+                  • <a class="inline-link" href="#">Canopy by Hilton London City</a>
+                </p>
+              </div>
+
+              <div class="mini-card">
+                <h3>✈️ Gatwick (LGW)</h3>
+                <p>
+                  Best bases:<br/>
+                  • <a class="inline-link" href="#">Pullman London St Pancras</a><br/>
+                  • <a class="inline-link" href="#">Sea Containers London</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="section-actions">
+              <a class="btn" href="#">Full Airport Express Guide →</a>
+              <a class="btn btn-secondary" href="#">Watch Video →</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- LAUNDRY -->
+        <section class="card" id="laundry">
+          <div class="card-header">
+            <h2 class="card-title">Laundry in London</h2>
+            <span class="card-tag">Utility</span>
+          </div>
+          <div class="card-body">
+            <p>
+              Skip hotel laundry pricing. London has excellent pickup and delivery services that handle everything.
+            </p>
+
+            <div class="mini-card" style="margin-top: 16px;">
+              <h3>🧺 Laundryheap</h3>
+              <p>
+                Book pickup, choose delivery window, move on with your day. Zero friction laundry.
+              </p>
+              <div class="kicker">
+                Affiliate: StayModern may earn commission. Never affects our picks.
+              </div>
+            </div>
+
+            <div class="section-actions">
+              <a class="btn" href="#">Book Pickup →</a>
+              <a class="btn btn-secondary" href="#">How It Works</a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="main-column">
+
+        <!-- MAP -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">London Map</h2>
+            <span class="card-tag">Orientation</span>
+          </div>
+          <div class="card-body">
+            <div class="map-container">
+              <div class="map-frame">
+                <iframe
+                  title="London map"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://www.google.com/maps?q=London,+UK&output=embed">
+                </iframe>
+              </div>
+              <div class="map-legend">
+                <span class="legend-item">📍 Sweetspot</span>
+                <span class="legend-item">🏙️ High-Rise</span>
+                <span class="legend-item">🧭 PVZ</span>
+                <span class="legend-item">✈️ Airport</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOOKING -->
+        <section class="card" id="booking">
+          <div class="card-header">
+            <h2 class="card-title">Booking Options</h2>
+            <span class="card-tag">Direct First</span>
+          </div>
+          <div class="card-body">
+            <p>
+              Direct booking shown first. Compare OTAs only after.
+            </p>
+
+            <div class="price-box">
+              <div class="price-box-header">
+                <div>
+                  <div class="price-box-title">Pullman London St Pancras</div>
+                  <div class="price-box-sub">Example booking layout</div>
+                </div>
+                <span class="price-recommended">Recommended: Direct</span>
+              </div>
+
+              <div class="price-options">
+                <div class="price-row">
+                  <div class="price-row-info">
+                    <span class="price-row-name">Official Site</span>
+                    <span class="price-row-note">Best for accountability</span>
+                  </div>
+                  <div class="price-row-right">
+                    <span class="price-amount">£219</span>
+                    <a class="btn btn-sm" href="#">Book →</a>
+                  </div>
+                </div>
+
+                <div class="price-row">
+                  <div class="price-row-info">
+                    <span class="price-row-name">Booking.com</span>
+                    <span class="price-row-note">Compare if cheaper</span>
+                  </div>
+                  <div class="price-row-right">
+                    <span class="price-amount">£205</span>
+                    <a class="btn btn-sm btn-secondary" href="#">View</a>
+                  </div>
+                </div>
+
+                <div class="price-row">
+                  <div class="price-row-info">
+                    <span class="price-row-name">Expedia</span>
+                    <span class="price-row-note">Good for bundles</span>
+                  </div>
+                  <div class="price-row-right">
+                    <span class="price-amount">£212</span>
+                    <a class="btn btn-sm btn-secondary" href="#">View</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VERIFIED -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">What "Verified" Means</h2>
+            <span class="card-tag">No Fluff</span>
+          </div>
+          <div class="card-body">
+            <div class="verified-pills">
+              <span class="verified-pill"><span class="icon">🛏️</span> King bed verified</span>
+              <span class="verified-pill"><span class="icon">❄️</span> A/C verified</span>
+              <span class="verified-pill"><span class="icon">⬆️</span> Elevator checked</span>
+            </div>
+            <p>
+              We check the stuff that ruins trips: beds, HVAC, noise risk, and building usability.
+              We don't publish internal rejects — we publish the hotels that pass.
+            </p>
+          </div>
+        </section>
+
+        <!-- WHY 95% -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Why We Reject 95%+</h2>
+            <span class="card-tag">London Reality</span>
+          </div>
+          <div class="card-body">
+            <p>
+              London has tons of hotels, but most fail basic comfort gates: weak A/C, tiny beds, noisy rooms, or building
+              layouts that create daily friction. StayModern filters hard so you don't have to.
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------------------------------------------------------
+    // DATA
+    // ---------------------------------------------------------
+    const HOTELS_CITY_ACTIVE = [
+      { name:"Pullman London St Pancras", tier:"Tier 2", score:88, brand:"Pullman", parent:"Accor", slug:"pullman-london-st-pancras",
+        sweetspot:true, pvz:false, true_high_rise:false, airport_express:true, dual_usage_airport_zone:false },
+      { name:"Hotel Riu Plaza London Victoria", tier:"Tier 3", score:84, brand:"RIU", parent:"RIU", slug:"hotel-riu-plaza-london-victoria",
+        sweetspot:true, pvz:false, true_high_rise:false, airport_express:true, dual_usage_airport_zone:false },
+      { name:"Canopy by Hilton London City", tier:"Tier 2", score:87, brand:"Canopy", parent:"Hilton", slug:"canopy-by-hilton-london-city",
+        sweetspot:true, pvz:true, true_high_rise:false, airport_express:true, dual_usage_airport_zone:true }
+    ];
+
+    const HOTELS_AIRPORT_ACTIVE = [
+      { name:"Sofitel London Heathrow", airport_code:"LHR", tier:"Airport", score:86, brand:"Sofitel", parent:"Accor", slug:"sofitel-london-heathrow",
+        sweetspot:false, pvz:false, true_high_rise:false, airport_express:true, dual_usage_airport_zone:false }
+    ];
+
+    const SWEETSPOT_PICKS = [
+      { name:"Pullman London St Pancras", tier:"Tier 2", score:88, avg_price_gbp:129, brand:"Accor", slug:"pullman-london-st-pancras" },
+      { name:"Hotel Riu Plaza London Victoria", tier:"Tier 3", score:84, avg_price_gbp:153, brand:"RIU", slug:"hotel-riu-plaza-london-victoria" },
+      { name:"Canopy by Hilton London City", tier:"Tier 2", score:87, avg_price_gbp:173, brand:"Hilton", slug:"canopy-by-hilton-london-city" }
+    ];
+
+    const SWEETSPOT_FOOTNOTE = "Computed from sample pricing (2 weekdays + weekend). Can shift with events and demand.";
+
+    // ---------------------------------------------------------
+    // FILTER STATE
+    // ---------------------------------------------------------
+    const FILTER_KEYS = ["sweetspot", "pvz", "true_high_rise", "airport_express", "dual_usage_airport_zone"];
+    const FILTER_LABELS = {
+      sweetspot: "SWEETSPOT",
+      pvz: "PVZ",
+      true_high_rise: "High-Rise",
+      airport_express: "Airport Express",
+      dual_usage_airport_zone: "Dual-Usage"
+    };
+
+    const activeFilters = new Set();
+
+    // ---------------------------------------------------------
+    // HELPERS
+    // ---------------------------------------------------------
+    function brandLabel(h) {
+      if (!h.brand || !h.parent) return (h.brand || h.parent || "");
+      return h.brand.toLowerCase() === h.parent.toLowerCase() ? h.parent : `${h.brand} / ${h.parent}`;
+    }
+
+    function getBadgesForHotel(h) {
+      const badges = [];
+      if (h.sweetspot) badges.push("sweetspot");
+      if (h.pvz) badges.push("pvz");
+      if (h.true_high_rise) badges.push("true_high_rise");
+      if (h.airport_express) badges.push("airport_express");
+      if (h.dual_usage_airport_zone) badges.push("dual_usage_airport_zone");
+      return badges;
+    }
+
+    function badgeChipHTML(key) {
+      const isActive = activeFilters.has(key);
+      const sweetClass = key === "sweetspot" ? "badge-sweet" : "";
+      return `<button type="button" class="badge-chip ${sweetClass} ${isActive ? 'is-active' : ''}" data-filter="${key}">${FILTER_LABELS[key]}</button>`;
+    }
+
+    function renderBadgesCell(h) {
+      const badges = getBadgesForHotel(h);
+      if (!badges.length) return `<span style="color: var(--text-muted); font-size: 0.8rem;">—</span>`;
+      return `<div class="badge-wrap">${badges.map(badgeChipHTML).join("")}</div>`;
+    }
+
+    function passesFilters(h) {
+      if (activeFilters.size === 0) return true;
+      for (const key of activeFilters) {
+        if (!h[key]) return false;
+      }
+      return true;
+    }
+
+    function renderActiveFilterBar(countCity, totalCity, countAirport, totalAirport) {
+      const pillsWrap = document.getElementById("activeFilterPills");
+      const note = document.getElementById("resultsNote");
+      const totalShown = countCity + countAirport;
+      const totalAll = totalCity + totalAirport;
+
+      note.textContent = `${totalShown} of ${totalAll} hotels`;
+
+      if (activeFilters.size === 0) {
+        pillsWrap.innerHTML = `<span style="color: var(--text-muted); font-size: 0.8rem;">None</span>`;
+        return;
+      }
+
+      pillsWrap.innerHTML = Array.from(activeFilters).map(key => `
+        <span class="filter-pill">
+          ${FILTER_LABELS[key]}
+          <button type="button" aria-label="Remove" data-filter-remove="${key}">×</button>
+        </span>
+      `).join("");
+    }
+
+    // ---------------------------------------------------------
+    // RENDER TABLES
+    // ---------------------------------------------------------
+    function renderTableRows() {
+      const cityTbody = document.getElementById("cityHotelRows");
+      const airportTbody = document.getElementById("airportHotelRows");
+
+      const cityFiltered = HOTELS_CITY_ACTIVE.filter(passesFilters);
+      const airportFiltered = HOTELS_AIRPORT_ACTIVE.filter(passesFilters);
+
+      cityTbody.innerHTML = cityFiltered.map(h => `
+        <tr>
+          <td>
+            <div class="hotel-name">${h.name}</div>
+            <a class="hotel-link" href="#">View Details →</a>
+          </td>
+          <td><span class="tier-pill">${h.tier}</span></td>
+          <td><span class="score-badge">${h.score}</span></td>
+          <td>${brandLabel(h)}</td>
+          <td>${renderBadgesCell(h)}</td>
+        </tr>
+      `).join("");
+
+      airportTbody.innerHTML = airportFiltered.map(h => `
+        <tr>
+          <td>
+            <div class="hotel-name">${h.name}</div>
+            <a class="hotel-link" href="#">View Details →</a>
+          </td>
+          <td>${h.airport_code || ""}</td>
+          <td><span class="score-badge">${h.score}</span></td>
+          <td>${brandLabel(h)}</td>
+          <td>${renderBadgesCell(h)}</td>
+        </tr>
+      `).join("");
+
+      renderActiveFilterBar(
+        cityFiltered.length, HOTELS_CITY_ACTIVE.length,
+        airportFiltered.length, HOTELS_AIRPORT_ACTIVE.length
+      );
+    }
+
+    function renderSweetspotCards() {
+      const wrap = document.getElementById("sweetspotCards");
+      const foot = document.getElementById("sweetspotFootnote");
+
+      wrap.innerHTML = SWEETSPOT_PICKS.map(h => `
+        <div class="sweetspot-card">
+          <div class="sweetspot-header">
+            <div>
+              <div class="sweetspot-title">${h.name}</div>
+              <div class="sweetspot-meta">${h.tier} • Score ${h.score}</div>
+            </div>
+            <span class="sweetspot-badge">SWEETSPOT</span>
+          </div>
+          <div class="sweetspot-stats">
+            <span class="sweetspot-stat">💷 <strong>~£${h.avg_price_gbp}</strong>/night</span>
+            <span class="sweetspot-stat">🏷️ <strong>${h.tier}</strong></span>
+            <span class="sweetspot-stat">📊 <strong>${h.score}</strong> score</span>
+          </div>
+          <div class="sweetspot-actions">
+            <a class="btn btn-secondary btn-sm" href="#">Hotel Details</a>
+            <a class="btn btn-sm" href="#booking">Book Now →</a>
+          </div>
+        </div>
+      `).join("");
+
+      foot.textContent = SWEETSPOT_FOOTNOTE;
+    }
+
+    // ---------------------------------------------------------
+    // EVENTS
+    // ---------------------------------------------------------
+    function toggleFilter(key) {
+      if (!FILTER_KEYS.includes(key)) return;
+      activeFilters.has(key) ? activeFilters.delete(key) : activeFilters.add(key);
+      renderTableRows();
+    }
+
+    function removeFilter(key) {
+      activeFilters.delete(key);
+      renderTableRows();
+    }
+
+    function resetFilters() {
+      activeFilters.clear();
+      renderTableRows();
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+
+      const f = btn.getAttribute("data-filter");
+      if (f) { toggleFilter(f); return; }
+
+      const r = btn.getAttribute("data-filter-remove");
+      if (r) { removeFilter(r); return; }
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
+
+    document.getElementById("jumpSweetspotFilter").addEventListener("click", (e) => {
+      e.preventDefault();
+      activeFilters.clear();
+      activeFilters.add("sweetspot");
+      renderTableRows();
+      document.getElementById("london-hotels").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("jumpResetFilter").addEventListener("click", (e) => {
+      e.preventDefault();
+      resetFilters();
+      document.getElementById("london-hotels").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Initial render
+    renderTableRows();
+    renderSweetspotCards();
+  </script>
+</body>
+</html>

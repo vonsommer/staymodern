@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hyatt Regency Vancouver - StayModern Central Base</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030508;
+      --bg-soft: rgba(16, 19, 30, 0.6);
+      --bg-glass: rgba(20, 24, 38, 0.4);
+      --accent: #00d4ff;
+      --accent-secondary: #7b5cff;
+      --accent-tertiary: #ff6b9d;
+      --accent-glow: rgba(0, 212, 255, 0.4);
+      --text-main: #f0f4ff;
+      --text-muted: #8b95b0;
+      --success: #00ffaa;
+      --warning: #ffb84d;
+      --border-glass: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(0, 212, 255, 0.3);
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --radius-pill: 100px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: 'Outfit', sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated mesh gradient background */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .bg-mesh::before {
+      content: '';
+      position: absolute;
+      width: 150%;
+      height: 150%;
+      top: -25%;
+      left: -25%;
+      background: 
+        radial-gradient(ellipse 80% 50% at 20% 20%, rgba(123, 92, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 80% 30%, rgba(0, 212, 255, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse 50% 60% at 50% 80%, rgba(255, 107, 157, 0.08) 0%, transparent 50%);
+      animation: meshFloat 20s ease-in-out infinite;
+    }
+
+    @keyframes meshFloat {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(2%, 3%) rotate(1deg); }
+      66% { transform: translate(-2%, -1%) rotate(-1deg); }
+    }
+
+    /* Noise overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.03;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    .hotel-page {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 16px 60px;
+    }
+
+    @media (min-width: 880px) {
+      .hotel-page {
+        padding: 48px 24px 80px;
+      }
+    }
+
+    /* Main card with animated border */
+    .hotel-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(20, 24, 38, 0.7), rgba(10, 12, 20, 0.8));
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @media (min-width: 880px) {
+      .hotel-card {
+        padding: 32px;
+      }
+    }
+
+    .hotel-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-xl);
+      padding: 1px;
+      background: linear-gradient(135deg, 
+        rgba(0, 212, 255, 0.5), 
+        rgba(123, 92, 255, 0.3), 
+        rgba(255, 107, 157, 0.3),
+        rgba(0, 212, 255, 0.5));
+      background-size: 300% 300%;
+      animation: borderGlow 8s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes borderGlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* StaySmart Rating Badge */
+    .staysmart-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 24px 16px 16px;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.12), rgba(123, 92, 255, 0.08));
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      border-radius: 20px;
+      margin-bottom: 24px;
+      animation: fadeInUp 0.6s ease-out 0.05s both;
+    }
+
+    .rating-score-wrapper {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rating-score {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00d4ff, #7b5cff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      z-index: 1;
+    }
+
+    .rating-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        var(--accent) 0deg,
+        var(--accent-secondary) 180deg,
+        rgba(255, 255, 255, 0.1) 180deg,
+        rgba(255, 255, 255, 0.1) 360deg
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #fff calc(100% - 4px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #fff calc(100% - 4px));
+      animation: ringPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes ringPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.02); }
+    }
+
+    .rating-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rating-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .rating-tier {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tier-badge {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: #000;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+    }
+
+    .tier-text {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    @media (max-width: 500px) {
+      .staysmart-rating {
+        padding: 14px 18px 14px 14px;
+        gap: 14px;
+      }
+      
+      .rating-score-wrapper {
+        width: 60px;
+        height: 60px;
+      }
+      
+      .rating-score {
+        font-size: 1.6rem;
+      }
+      
+      .tier-text {
+        display: none;
+      }
+    }
+
+    /* HERO SECTION */
+    .hotel-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 880px) {
+      .hotel-hero {
+        grid-template-columns: 1.4fr 1fr;
+        gap: 36px;
+      }
+    }
+
+    .hotel-hero-text {
+      animation: fadeInUp 0.8s ease-out 0.1s both;
+    }
+
+    .hotel-hero-text h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #fff 0%, #c0d0ff 50%, #00d4ff 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hotel-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hotel-subtitle::before {
+      content: '';
+      width: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    /* Tags / Chips */
+    .hotel-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .chip {
+      padding: 8px 16px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: var(--radius-pill);
+      background: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-glass);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .chip:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .chip--accent {
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(123, 92, 255, 0.1));
+      border-color: var(--border-glow);
+      color: var(--accent);
+    }
+
+    .chip--verified {
+      background: linear-gradient(135deg, rgba(0, 255, 170, 0.15), rgba(0, 212, 255, 0.08));
+      border-color: rgba(0, 255, 170, 0.4);
+      color: var(--success);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .verified-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--success);
+      color: #000;
+      font-size: 0.65rem;
+      font-weight: 700;
+      box-shadow: 0 0 10px rgba(0, 255, 170, 0.4);
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.2); }
+    }
+
+    /* Score Pills */
+    .score-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .score-pill {
+      position: relative;
+      border-radius: var(--radius-pill);
+      background: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-glass);
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      transition: var(--transition);
+      overflow: hidden;
+    }
+
+    .score-pill::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.05), transparent);
+      transform: translateX(-100%);
+      transition: var(--transition-slow);
+    }
+
+    .score-pill:hover::before {
+      transform: translateX(100%);
+    }
+
+    .score-pill:hover {
+      border-color: var(--border-glow);
+    }
+
+    .score-pill .score {
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(123, 92, 255, 0.15));
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    /* Verified Row */
+    .verified-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .verified-pill {
+      border-radius: var(--radius-pill);
+      background: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 255, 170, 0.2);
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+    }
+
+    .verified-pill strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .verified-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #6ee7b7, #00ffaa);
+      box-shadow: 0 0 12px rgba(0, 255, 170, 0.5);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .hotel-hero-text > p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    .hotel-hero-text > p strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* Hero Media */
+    .hotel-hero-media {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(145deg, #1a1f30, #0a0c14);
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .hotel-hero-media::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(123, 92, 255, 0.2), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      transition: var(--transition-slow);
+    }
+
+    .hotel-hero-media:hover .hero-image {
+      transform: scale(1.03);
+    }
+
+    @media (min-width: 880px) {
+      .hero-image {
+        height: 100%;
+        min-height: 300px;
+      }
+    }
+
+    .hero-label {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(3, 5, 8, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glass);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-label strong {
+      color: var(--text-main);
+    }
+
+    /* GRID LAYOUT */
+    .hotel-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 880px) {
+      .hotel-grid {
+        grid-template-columns: 1.7fr 1.3fr;
+        gap: 28px;
+      }
+    }
+
+    /* Booking Options Card */
+    .booking-card {
+      background: linear-gradient(145deg, rgba(20, 28, 38, 0.7), rgba(10, 14, 22, 0.8));
+    }
+
+    .booking-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .booking-inner {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .booking-inner-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .booking-hotel-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .booking-layout-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .recommended-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 255, 170, 0.12);
+      border: 1px solid rgba(0, 255, 170, 0.4);
+      color: var(--success);
+    }
+
+    .booking-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .booking-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      transition: var(--transition);
+    }
+
+    .booking-option:hover {
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .booking-option--primary {
+      border-color: rgba(0, 212, 255, 0.3);
+      background: rgba(0, 212, 255, 0.05);
+    }
+
+    .booking-option--primary:hover {
+      border-color: rgba(0, 212, 255, 0.5);
+      background: rgba(0, 212, 255, 0.08);
+    }
+
+    .booking-option-info {
+      flex: 1;
+    }
+
+    .booking-option-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .booking-option-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .booking-option-action {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .booking-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .booking-btn {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .booking-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: var(--text-main);
+    }
+
+    .booking-btn--primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      border: none;
+      color: #000;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0, 212, 255, 0.3);
+    }
+
+    .booking-btn--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+      color: #000;
+    }
+
+    /* Cards */
+    .card {
+      position: relative;
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-glass);
+      padding: 20px;
+      transition: var(--transition);
+      animation: fadeInUp 0.6s ease-out both;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.3s; }
+    .card:nth-child(4) { animation-delay: 0.4s; }
+
+    @media (min-width: 880px) {
+      .card {
+        padding: 24px;
+      }
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.12);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-glass);
+    }
+
+    .card-body {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Pill Row */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-glass);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .pill--good {
+      border-color: rgba(0, 255, 170, 0.3);
+      color: var(--success);
+      background: rgba(0, 255, 170, 0.08);
+    }
+
+    .pill--warn {
+      border-color: rgba(255, 184, 77, 0.3);
+      color: var(--warning);
+      background: rgba(255, 184, 77, 0.08);
+    }
+
+    .pill-icon {
+      font-size: 1rem;
+    }
+
+    /* Pros & Cons */
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .pros-cons {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pros-cons h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .pros-cons ul {
+      list-style: none;
+    }
+
+    .pros-cons li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .pros-cons li strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .pros-cons li .icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Data Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      font-weight: 500;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      width: 140px;
+    }
+
+    .data-table td {
+      color: var(--text-muted);
+    }
+
+    .data-table td strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .data-table tr:last-child th,
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tr {
+      transition: var(--transition);
+    }
+
+    .data-table tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-glass);
+      color: var(--text-muted);
+    }
+
+    .badge--verified {
+      border-color: rgba(0, 255, 170, 0.4);
+      color: var(--success);
+      background: rgba(0, 255, 170, 0.1);
+    }
+
+    .badge--verified::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(0, 255, 170, 0.5);
+    }
+
+    .badge--pending {
+      border-color: rgba(255, 184, 77, 0.4);
+      color: var(--warning);
+      background: rgba(255, 184, 77, 0.1);
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .checklist li:last-child {
+      border-bottom: none;
+    }
+
+    .checklist li strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .checklist-status {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .checklist-status.ok {
+      background: linear-gradient(135deg, #6ee7b7, #00ffaa);
+      box-shadow: 0 0 12px rgba(0, 255, 170, 0.3);
+    }
+
+    .checklist-status.ok::after {
+      content: '✓';
+      font-size: 0.7rem;
+      color: #000;
+      font-weight: 700;
+    }
+
+    .checklist-status.pending {
+      background: linear-gradient(135deg, #fcd34d, #f97316);
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.3);
+    }
+
+    .checklist-status.pending::after {
+      content: '…';
+      font-size: 0.7rem;
+      color: #000;
+      font-weight: 700;
+    }
+
+    .section-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    a.inline-link {
+      color: var(--accent);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    a.inline-link:hover {
+      text-decoration: underline;
+      text-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* Checklist Groups */
+    .checklist-group {
+      margin-top: 20px;
+    }
+
+    .checklist-group-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      padding: 8px 16px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-glass);
+    }
+
+    .group-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .group-dot--ok {
+      background: var(--success);
+      box-shadow: 0 0 10px rgba(0, 255, 170, 0.5);
+    }
+
+    .group-dot--pending {
+      background: var(--warning);
+      box-shadow: 0 0 10px rgba(255, 184, 77, 0.5);
+    }
+
+    /* Rating Stars */
+    .rating-stars {
+      color: var(--accent);
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+    }
+
+    /* Section Headers in Tables */
+    .data-table th[colspan="3"] {
+      padding-top: 24px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background: linear-gradient(90deg, rgba(0, 212, 255, 0.1), transparent);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .data-table tr:first-child th[colspan="3"] {
+      padding-top: 12px;
+    }
+
+    /* Rating Table Specific */
+    .rating-table td:nth-child(2) {
+      width: 100px;
+      text-align: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .hotel-card {
+        padding: 16px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .data-table th {
+        width: 100px;
+      }
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="noise-overlay"></div>
+  
+  <div class="hotel-page">
+    <article class="hotel-card">
+      <!-- HERO -->
+      <section class="hotel-hero">
+        <div class="hotel-hero-text">
+          <!-- StaySmart Rating Badge -->
+          <div class="staysmart-rating">
+            <div class="rating-score-wrapper">
+              <div class="rating-score">84</div>
+              <div class="rating-ring"></div>
+            </div>
+            <div class="rating-info">
+              <div class="rating-label">StaySmart Rating</div>
+              <div class="rating-tier">
+                <span class="tier-badge">Tier 3</span>
+                <span class="tier-text">Solid Base</span>
+              </div>
+            </div>
+          </div>
+
+          <h1>Hyatt Regency Vancouver</h1>
+          <div class="hotel-subtitle">Downtown Volume Hotel • Vancouver, BC - Burrard Street</div>
+          
+          
+          <div class="hotel-tags">
+            <span class="chip chip--accent">
+              <span class="chip-dot"></span>
+              Downtown tower - 35 floors
+            </span>
+            <span class="chip chip--verified"><span class="verified-check">✓</span> ELEVATOR SYSTEM VERIFIED</span>
+            <span class="chip">Destination-dispatch elevators (A-F observed)</span>
+            <span class="chip">Downtown core - high-energy, high-traffic</span>
+            <span class="chip">SkyTrain: Burrard Station + Waterfront Station hub</span>
+            <span class="chip">Canada Line via Vancouver City Centre Station (airport run)</span>
+          </div>
+
+          <div class="score-row">
+            <div class="score-pill">
+              <span>Transit</span>
+              <span class="score">Strong</span>
+            </div>
+            <div class="score-pill">
+              <span>Airport - YVR</span>
+              <span class="score">Clean run</span>
+            </div>
+            <div class="score-pill">
+              <span>Elevators</span>
+              <span class="score">Destination dispatch</span>
+            </div>
+            <div class="score-pill">
+              <span>Downtown Base</span>
+              <span class="score">Tier 3</span>
+            </div>
+          </div>
+
+          
+          <div class="verified-row">
+            <div class="verified-pill">
+              <span class="verified-dot" aria-hidden="true"></span>
+              <span><strong>Data Verified:</strong> Feb 2026 (field visit - no room access)</span>
+            </div>
+            <div class="verified-pill">
+              <span><strong>Audit cadence:</strong> Rolling re-check</span>
+            </div>
+          </div>
+
+          
+          <p>
+            A <strong>downtown Hyatt tower on Burrard Street</strong> built for movement, with a
+            <strong>destination-dispatch elevator system</strong> and a clean, efficient lobby flow.
+            We did <strong>not</strong> access a room on this visit, so room imagery should be treated as
+            <strong>official hotel materials</strong> until we complete a full room check. At
+            <strong>84 out of 100 (Tier 3)</strong>, this is a strong logistics-forward downtown base where the win
+            is <strong>location and vertical movement</strong>.
+          </p>
+        </div>
+
+        <div class="hotel-hero-media">
+
+          <img
+            src="https://i.ibb.co/5XcJQbH1/Hyatt-Regency-Vancouver-Exterior.jpg?text=Hyatt+Regency+Vancouver"
+            alt="Hyatt Regency Vancouver exterior tower"
+            class="hero-image"
+          />
+          <div class="hero-label">
+            <span>Lead Image:</span>
+            <strong>Exterior • Downtown Vancouver</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRID LAYOUT -->
+      <section class="hotel-grid">
+        <!-- LEFT COLUMN -->
+        <div>
+          <!-- SUMMARY / PROS & CONS -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">StayModern Summary</h2>
+              <span class="card-tag">Why we feature this hotel</span>
+            </div>
+            <div class="card-body">
+              <div class="pill-row">
+                <span class="pill pill--good">
+                  <span class="pill-icon">⬆️</span> Destination-dispatch elevators (downtown volume handling)
+                </span>
+                <span class="pill pill--good">
+                  <span class="pill-icon">🚇</span> Downtown transit access (Burrard + Waterfront Station hub)
+                </span>
+                <span class="pill pill--good">
+                  <span class="pill-icon">✈️</span> Canada Line access via Vancouver City Centre Station
+                </span>
+                <span class="pill pill--good">
+                  <span class="pill-icon">🪑</span> Functional lobby to sit and reset
+                </span>
+              </div>
+
+              <div class="pros-cons">
+                <div>
+                  <h4>Pros</h4>
+                  <ul>
+                    <li><span class="icon">✅</span><span><strong>Serious elevator system</strong> with destination dispatch for a 35-floor downtown tower.</span></li>
+                    <li><span class="icon">✅</span><span><strong>Central Vancouver coverage</strong> with multiple SkyTrain options nearby.</span></li>
+                    <li><span class="icon">✅</span><span><strong>Efficient lobby flow</strong>: entry, check-in in view, then straight to elevators.</span></li>
+                    <li><span class="icon">✅</span><span><strong>Good logistics base</strong> for work-and-explore stays in the downtown core.</span></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Cons</h4>
+                  <ul>
+                    <li><span class="icon">⚠️</span><span>Downtown core environment: <strong>high-energy and active</strong> well into the night.</span></li>
+                    <li><span class="icon">⚠️</span><span><strong>No room access on this visit</strong>; room details are pending a full Hotel Check.</span></li>
+                    <li><span class="icon">⚠️</span><span>As a volume hotel, peak periods can feel busy at entry and in public spaces.</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TRANSIT / AIRPORT EXPRESS -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Transit &amp; Airport Express Plan™</h2>
+              <span class="card-tag">SkyTrain • Canada Line • Downtown Core</span>
+            </div>
+            <div class="card-body">
+              <table class="data-table">
+                <tbody>
+                  <tr>
+                    <th>Closest SkyTrain</th>
+                    <td>
+                      <strong>Burrard Station</strong><br />
+                      SkyTrain access for downtown coverage and quick moves across the core.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Canada Line (YVR)</th>
+                    <td>
+                      <strong>Vancouver City Centre Station</strong><br />
+                      Closest Canada Line access for a direct airport run to <strong>Vancouver International Airport (YVR)</strong>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Hub station</th>
+                    <td>
+                      <strong>Waterfront Station</strong><br />
+                      The hub that ties it all together: SkyTrain transfers plus fast coverage to key downtown nodes.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>What this means</th>
+                    <td>
+                      This is a <strong>logistics-forward downtown base</strong>: you can move fast inside the core, and the airport run stays simple via the Canada Line.
+                      The hotel is a short walk from the transit spine.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <p class="section-note">
+                Once we lock exact walk routes from each station to the lobby, this section can link to a
+                <strong>step-by-step Airport Express overlay</strong> with crosswalks and timing.
+              </p>
+            </div>
+          </section>
+
+          <!-- NEIGHBOURHOOD / ESSENTIALS -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Area, Essentials &amp; Daily Life</h2>
+              <span class="card-tag">Downtown Vancouver - Burrard Corridor</span>
+            </div>
+            <div class="card-body">
+              <p>
+                You are in the <strong>downtown core</strong>. The tradeoff is energy: this area is high-traffic and stays active well into the night.
+                The win is coverage. If you are optimizing <strong>movement</strong>, this is the right kind of neighborhood.
+              </p>
+
+              <table class="data-table" style="margin-top:16px;">
+                <tbody>
+                  <tr>
+                    <th>Pharmacy</th>
+                    <td>
+                      Under review - we will lock exact nearest options with walk times.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Grocery</th>
+                    <td>
+                      Under review - we will lock the closest practical grocery and convenience options.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Late-night</th>
+                    <td>
+                      Downtown has late options, but exact coverage varies by block - to be hard-targeted.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Cheap breakfast</th>
+                    <td>
+                      Under review - we will map the closest reliable coffee + pastry runs.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <p class="section-note">
+                Essentials Proximity will be locked once we target specific pharmacies and groceries via Maps.
+              </p>
+            </div>
+          </section>
+
+          <!-- AIRPORT EXPRESS RATINGS (v1.0) -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Airport Express Ratings (v1.0)</h2>
+              <span class="card-tag">14-category system</span>
+            </div>
+            <div class="card-body">
+              <table class="data-table rating-table">
+                <tbody>
+                  <tr>
+                    <th colspan="3">Room &amp; Build Quality</th>
+                  </tr>
+                  <tr>
+                    <td>Modern Comfort</td>
+                    <td><span class="rating-stars" style="opacity:0.6">…</span></td>
+                    <td>Room comfort is <strong>under review</strong> (no room access on this visit).</td>
+                  </tr>
+                  <tr>
+                    <td>King Beds</td>
+                    <td><span class="rating-stars" style="opacity:0.6">…</span></td>
+                    <td>Bed mix by category is <strong>under review</strong>.</td>
+                  </tr>
+                  <tr>
+                    <td>Soundproofing</td>
+                    <td><span class="rating-stars" style="opacity:0.6">…</span></td>
+                    <td>Downtown environment; room isolation to be confirmed in a full check.</td>
+                  </tr>
+                  <tr>
+                    <td>Central HVAC</td>
+                    <td><span class="rating-stars" style="opacity:0.6">…</span></td>
+                    <td>HVAC type and performance to be confirmed during room access.</td>
+                  </tr>
+                  <tr>
+                    <td>Elevators vs Floors</td>
+                    <td><span class="rating-stars">★★★★★</span></td>
+                    <td>Destination-dispatch system observed; built for volume in a 35-floor tower.</td>
+                  </tr>
+
+                  <tr>
+                    <th colspan="3">Location &amp; Movement</th>
+                  </tr>
+                  <tr>
+                    <td>Transit Proximity</td>
+                    <td><span class="rating-stars">★★★★☆</span></td>
+                    <td>Burrard Station nearby; Waterfront Station hub access within the core.</td>
+                  </tr>
+                  <tr>
+                    <td>Airport (YVR)</td>
+                    <td><span class="rating-stars">★★★★☆</span></td>
+                    <td>Canada Line access via Vancouver City Centre Station keeps the airport run clean.</td>
+                  </tr>
+                  <tr>
+                    <td>Essentials</td>
+                    <td><span class="rating-stars" style="opacity:0.6">…</span></td>
+                    <td>Essentials mapping is <strong>under review</strong> (pharmacy, grocery, late-night).</td>
+                  </tr>
+
+                  <tr>
+                    <th colspan="3">Stay Features / Usability</th>
+                  </tr>
+                  <tr>
+                    <td>Lobby Usability</td>
+                    <td><span class="rating-stars">★★★★☆</span></td>
+                    <td>Functional lobby where you can sit and reset.</td>
+                  </tr>
+                  <tr>
+                    <td>Work-Friendly</td>
+                    <td><span class="rating-stars" style="opacity:0.6">…</span></td>
+                    <td>In-room desk/work setup to be confirmed during room access.</td>
+                  </tr>
+                  <tr>
+                    <td>Checkout Flexibility</td>
+                    <td><span class="rating-stars" style="opacity:0.6">…</span></td>
+                    <td>Policy and real-world flexibility under review.</td>
+                  </tr>
+                  <tr>
+                    <td>Fitness Center</td>
+                    <td><span class="rating-stars" style="opacity:0.6">…</span></td>
+                    <td>Gym spec under review.</td>
+                  </tr>
+                  <tr>
+                    <td>Pool / Spa</td>
+                    <td><span class="rating-stars" style="opacity:0.4">N/A</span></td>
+                    <td>Not rated in this pass.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div>
+          <!-- BOOKING OPTIONS -->
+          <section class="card booking-card">
+            <div class="card-header">
+              <h2 class="card-title">Booking Options</h2>
+              <span class="card-tag">DIRECT FIRST</span>
+            </div>
+            <p class="booking-subtitle">Direct booking shown first. Compare OTAs only after.</p>
+
+            <div class="booking-inner">
+              <div class="booking-inner-header">
+                <div>
+                  <div class="booking-hotel-name">Hyatt Regency Vancouver</div>
+                  <div class="booking-layout-note">Example booking layout</div>
+                </div>
+                <span class="recommended-badge">Recommended: Direct</span>
+              </div>
+
+              <div class="booking-options-list">
+                <div class="booking-option booking-option--primary">
+                  <div class="booking-option-info">
+                    <div class="booking-option-name">Official Site</div>
+                    <div class="booking-option-note">Best for accountability</div>
+                  </div>
+                  <div class="booking-option-action">
+                    <span class="booking-price">CAD —</span>
+                    <a href="#" class="booking-btn booking-btn--primary">Book →</a>
+                  </div>
+                </div>
+
+                <div class="booking-option">
+                  <div class="booking-option-info">
+                    <div class="booking-option-name">Booking.com</div>
+                    <div class="booking-option-note">Compare if cheaper</div>
+                  </div>
+                  <div class="booking-option-action">
+                    <span class="booking-price">CAD —</span>
+                    <a href="#" class="booking-btn">View</a>
+                  </div>
+                </div>
+
+                <div class="booking-option">
+                  <div class="booking-option-info">
+                    <div class="booking-option-name">Expedia</div>
+                    <div class="booking-option-note">Good for bundles</div>
+                  </div>
+                  <div class="booking-option-action">
+                    <span class="booking-price">CAD —</span>
+                    <a href="#" class="booking-btn">View</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ROOMS & BEDS -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Rooms &amp; Beds</h2>
+              <span class="card-tag">Room check pending</span>
+            </div>
+            <div class="card-body">
+              <table class="data-table">
+                <tbody>
+                  <tr>
+                    <th>Room access</th>
+                    <td>
+                      We did <strong>not</strong> access a guest room on this visit. Room details and bed mix are
+                      <strong>under review</strong> pending a full StayModern Hotel Check.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>What to watch</th>
+                    <td>
+                      Sleep setup, bathroom practicality, desk usability, and real-world noise control for a downtown location.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Official media</th>
+                    <td>
+                      Any room imagery used in this listing should be treated as <strong>official hotel materials</strong> until we capture in-room footage.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- BUILD / HVAC / ELEVATORS -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Build, HVAC &amp; Elevators</h2>
+              <span class="card-tag">Comfort &amp; vertical movement</span>
+            </div>
+            <div class="card-body">
+              <table class="data-table">
+                <tbody>
+                  <tr>
+                    <th>Build</th>
+                    <td>
+                      <span class="badge badge--pending">Under review</span><br /><br />
+                      Build year and renovation history will be confirmed in a full verification pass.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>HVAC</th>
+                    <td>
+                      <span class="badge badge--pending">Under review</span><br /><br />
+                      HVAC type and performance will be confirmed with in-room access.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Elevators</th>
+                    <td>
+                      <span class="badge badge--verified">Verified</span><br /><br />
+                      <strong>Destination-dispatch</strong> system observed. This <strong>35-floor tower</strong> runs at least
+                      <strong>six main passenger elevators</strong>, labeled A through F.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Sound</th>
+                    <td>
+                      Downtown environment. Real-world room isolation will be confirmed during the full room check.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- VERIFICATION WORKFLOW -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Verification Status</h2>
+              <span class="card-tag">Public listing integrity</span>
+            </div>
+            <div class="card-body">
+              <p class="section-note" style="margin-top:0; margin-bottom:16px;">
+                Data Verified: <strong>Feb 2026 (field visit - no room access)</strong> • Rolling re-check cycle (periodic audits).
+              </p>
+
+              <div class="checklist-group">
+                <div class="checklist-group-title">
+                  <span class="group-dot group-dot--ok" aria-hidden="true"></span>
+                  Verified
+                </div>
+                <ul class="checklist">
+                  <li>
+                    <span class="checklist-status ok"></span>
+                    <span><strong>Elevator system:</strong> Destination-dispatch with at least 6 main passenger elevators (A-F observed).</span>
+                  </li>
+                  <li>
+                    <span class="checklist-status ok"></span>
+                    <span><strong>Basic flow:</strong> Entry, check-in in view, then straight to elevators (efficient lobby logic).</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="checklist-group">
+                <div class="checklist-group-title">
+                  <span class="group-dot group-dot--pending" aria-hidden="true"></span>
+                  Under Review
+                </div>
+                <ul class="checklist">
+                  <li>
+                    <span class="checklist-status pending"></span>
+                    <span><strong>Room check:</strong> Sleep setup, bathroom, desk usability, and real-world noise control.</span>
+                  </li>
+                  <li>
+                    <span class="checklist-status pending"></span>
+                    <span><strong>Bed mix by category:</strong> To be confirmed via room access or property spec sheet.</span>
+                  </li>
+                  <li>
+                    <span class="checklist-status pending"></span>
+                    <span><strong>HVAC type/performance:</strong> To be confirmed in-room.</span>
+                  </li>
+                  <li>
+                    <span class="checklist-status pending"></span>
+                    <span><strong>Essentials mapping:</strong> Lock in specific pharmacies and groceries with walk times.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <p class="section-note">
+                Once the items under review are confirmed, this listing can be marked <strong>Fully Verified</strong>.
+              </p>
+            </div>
+          </section></div>
+      </section>
+    </article>
+  </div>
+</body>
+</html>
